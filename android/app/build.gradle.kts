@@ -22,12 +22,10 @@ val appVersion: String = providers.gradleProperty("tooncraft.version").get().als
     }
 }
 
-// The version code rises with every build, so an installer takes each later build as an update:
-// the commits up to the one built (`git rev-list --count HEAD`; a clone needs its whole history,
-// in CI checkout's fetch-depth 0), or -Ptooncraft.buildNumber=<n> for a copy without git; times
-// ten plus the ABI of a one-ABI build (armeabi-v7a 1, arm64-v8a 2, x86_64 3; 0 for several), so
-// each APK of a build has its own code. Every APK before this had 1992, so a code must pass it.
-val lastFixedVersionCode = 1992
+// ToonCraft Mod has its own applicationId, separate from the original ToonCraft app.
+// Its version-code sequence therefore starts independently instead of inheriting the
+// original app's historical version code (1992).
+val lastFixedVersionCode = 0
 val buildCommits: Pair<Int, Boolean> = run {
     providers.gradleProperty("tooncraft.buildNumber").orNull?.let { listed ->
         val n = requireNotNull(listed.trim().toIntOrNull()?.takeIf { it > 0 }) { "tooncraft.buildNumber $listed is not a count" }
@@ -140,7 +138,7 @@ android {
     ndkVersion = "29.0.14206865"
 
     defaultConfig {
-        applicationId = "io.github.artcraftandroid.tooncraft"
+        applicationId = "io.github.artcraftandroid.tooncraft.mod"
         minSdk = minApi
         targetSdk = 36
         versionCode = appVersionCode
