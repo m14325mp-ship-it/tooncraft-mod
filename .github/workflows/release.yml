@@ -205,6 +205,9 @@ jobs:
           # the version name: gradle.properties' version, or a nightly's
           APP_VERSION: ${{ steps.name.outputs.app }}
         run: |
+          set -e
+          chmod +x ./gradlew
+          test -x ./gradlew
           mkdir -p "$GITHUB_WORKSPACE/dist"
           for build in arm64-v8a:arm64 armeabi-v7a:legacy-armeabi-v7a; do
             ./gradlew --no-daemon :app:assembleRelease "-Ptooncraft.abis=${build%:*}" "-Ptooncraft.version=$APP_VERSION"
@@ -234,7 +237,7 @@ jobs:
           elif [ "$TOONCRAFT_KEY_KIND" = release ]; then
             echo "The release key: they install over an earlier test build signed with it, projects kept." >>"$GITHUB_STEP_SUMMARY"
           else
-            echo "A throwaway key: over an earlier test build, \`adb uninstall io.github.artcraftandroid.tooncraft\` first." >>"$GITHUB_STEP_SUMMARY"
+            echo "A throwaway key: over an earlier test build, \`adb uninstall io.github.artcraftandroid.tooncraftmod\` first." >>"$GITHUB_STEP_SUMMARY"
           fi
 
       - id: sums
